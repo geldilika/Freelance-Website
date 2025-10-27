@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html Lang="en">
+    <head>
+        <style>
+            .White-Background{
+                background-color: white;   
+            }
+            .navbar-custom{
+              background-color: rgb(38, 200, 38);
+            }
+            .navbar-custom .navbar-nav .nav-link{
+              color:white;
+            }
+            .navbar-custom .navbar-brand{
+              color:white;
+            }
+            .navbar-nav{
+              display: inline-block;
+              padding-top: 35px;
+            }
+            .nav-link{
+              position: relative;
+              transition: all 0.3s;
+            }
+            .nav-link:hover{
+              border-bottom: 3px solid greenyellow;
+            }
+        </style>
+        <meta charset="utf-8"></meta>
+        <meta name="viewport" content="width=device-width, initial scale=1"></meta>
+        <title>{% block title %}La Saporita{% endblock %}</title>
+        <link
+        rel="stylesheet"
+        href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css"
+        integrity="sha384-Vkoo8x4CGsO3+Hhxv8T/Q5PaXtkKtu6ug5TOeNV6gBiFeWPGFN9MuhOf23Q9Ifjh"
+        crossorigin="anonymous"
+      />
+      <link
+        rel="stylesheet"
+        href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css"
+        crossorigin="anonymous"
+      />
+    </head>  
+    <body class="White-Background">
+      <nav class="navbar navbar-expand-sm navbar-custom">
+            <button
+              class="navbar-toggler"
+              type="button"
+              data-toggle="collapse"
+              data-target="#navbarNav"
+              aria-controls="navbarNav"
+              aria-expanded="true"
+              aria-label="Toggle navigation">
+            
+            <span class="navbar-toggler-icon"></span>
+            </button>
+            <a class="navbar-brand" href="#" ><h1>Owner</h1></a>
+            <div class="collapse navbar-collapse justify-content-end" id="navbar"><!--justify-content-end allows me to move content on navbar to the right-->
+              <ul class="navbar-nav">
+                <li><a class="nav-item nav-link" id="menu" href="/ownerMenu">Menu</a></li>
+                <li><a class="nav-item nav-link" id="printed menu" href="/printMenu">Menu View Here</a></li>
+                <li><a class="nav-item nav-link" id="chat" href="/ownerChat">Chat</a></li>
+                <li><a class="nav-item nav-link" id="delivery" href="/ownerDelivery">delivery</a></li>
+                <li><a class="nav-item nav-link" id="login" href="/logout">Logout</a></li>
+              </ul>
+            </div>
+          </nav>
+
+        {% block content %} {% endblock %}
+    </body>
+</html>

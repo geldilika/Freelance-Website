@@ -1,0 +1,36 @@
+{% extends 'ownerMain.html' %}{% block title %}La Saporita Menu{% endblock %}
+{%block content%}
+<div class="container">
+    {% for message in get_flashed_messages() %}
+        <div class="alert alert-secondary" role="alert">
+            {{ message }}
+            <button type="button" class="btn-close btn-close-white" aria-label="Close"></button>
+        </div>
+    {% endfor %}
+    <h1 class="heading"> Update item </h1>
+    <form class="menu" method="post">
+        {{ form.hidden_tag() }}
+        <div id="item">
+            <label><b>
+                Title:
+            </label></b>
+            {{form.item(value=item_update.item) }}
+        </div>
+        <div class="price"></div>
+        <div class="emptySpace"></div>
+        <div id="price">
+            <label><b>
+                Price:
+            </label></b>
+             {{form.price(value=item_update.price) }}
+        </div>
+        <div class="emptySpace2"></div>
+        <div class="sumbit"></div>
+        <div id="sumbit"> <b>
+            {{form.sumbit()}}
+            </b>
+        </div>
+    </form>
+<br/>
+</div>
+{% endblock %}

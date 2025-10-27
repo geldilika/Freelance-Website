@@ -1,0 +1,36 @@
+{% extends 'customerMain.html' %}{% block title %}La Saporita Menu{% endblock %}
+{%block content%}
+<div class="container">
+    {% for message in get_flashed_messages() %}
+        <div class="alert alert-secondary" role="alert">
+            {{ message }}
+            <button type="button" class="btn-close btn-close-white" aria-label="Close"></button>
+        </div>
+    {% endfor %}
+    <h1>Your basket</h1>
+        <ul>
+        <div class="color">
+        <div class="shadow p-3 mb-5 bg-body-tertiary rounded">
+        {% for item in basket_items %}
+        <td><tr>
+            {{  item.starter.item if item.starter else item.main.item if item.main else item.drinks.item if item.drinks else item.dessert.item if item.dessert else item.side.item}} - £{{ item.total_price }} - Quantity: {{ item.quantity }}
+            <a href="{{ url_for('add_quantity',  id=item.id) }}" class="btn btn-outline-secondary btn-sm">Add</a>
+            <a href="{{ url_for('delete_basket',  id=item.id) }}" class="btn btn-outline-secondary btn-sm">Remove</a>
+            </tr></td>
+            <br/>
+        {% endfor %}
+        </div>
+        </div>
+        </ul>
+        
+        Total Price :£{{ total_price }} <br/>
+        <a href="{{ url_for('customerOrderHere')}}" class="btn btn-outline-secondary btn-sm"> Continue Shopping </a>
+        <a href="{{ url_for('checkAddress')}}" class="btn btn-outline-secondary btn-sm"> Proceed to checkout </a>
+
+</div>
+<style>
+    .color{
+        background-color: rgb(147, 179, 147);
+    }
+</style>
+{% endblock %}

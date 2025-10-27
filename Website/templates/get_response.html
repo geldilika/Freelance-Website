@@ -1,0 +1,25 @@
+{% extends 'customerMain.html' %}{% block title %}La Saporita Menu{% endblock %}
+{%block content%}
+<div class="container">
+    {% for message in get_flashed_messages() %}
+        <div class="alert alert-secondary" role="alert">
+            {{ message }}
+            <button type="button" class="btn-close btn-close-white" aria-label="Close"></button>
+        </div>
+    {% endfor %}
+    <h1>Restaurant Chatbot</h1>
+    
+    {% if user_message %}
+    <div class="message user">You: {{ user_message }}</div>
+    {% endif %}
+    
+    {% if bot_response %}
+    <div class="message bot">Bot: {{ bot_response }}</div>
+    {% endif %}
+
+    <form action="/get_response" method="post">
+        <input type="text" name="user_message" placeholder="Type your message here...">
+        <button type="submit">Send</button>
+    </form>
+</div>
+{% endblock %}

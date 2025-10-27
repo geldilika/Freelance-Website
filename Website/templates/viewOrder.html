@@ -1,0 +1,40 @@
+{% extends 'customerMain.html' %}{% block title %}La Saporita Menu{% endblock %}
+{%block content%}
+<div class="container">
+    {% for message in get_flashed_messages() %}
+        <div class="alert alert-secondary" role="alert">
+            {{ message }}
+            <button type="button" class="btn-close btn-close-white" aria-label="Close"></button>
+        </div>
+    {% endfor %}
+    <h4>Your order:</h4>
+    {% for order in orders %}
+    <div class="color">
+    <div class="shadow p-3 mb-5 bg-body-tertiary rounded">
+        <h2>Order ID: {{ order.id }}</h2>
+        <p>User ID: {{ order.user_id }}</p>
+        <p>Date Created: {{ order.date_added }}</p>
+        <p>Postcode: {{ order.Postcode }}</p>
+        <p>Door Number: {{ order.Address }}</p>
+        <p>PhoneNumber: {{ order.PhoneNumber }}</p>
+        <p>Message: {{ order.Message }}</p>
+        <p>status: {{ order.status }}</p>
+        <h2>Estimated Delivery Time</h2>
+        <p>Estimated delivery time range: {{ order.min_delivery_time.strftime('%Y-%m-%d %H:%M:%S') }} - {{ order.max_delivery_time.strftime('%Y-%m-%d %H:%M:%S') }}</p>
+        <h4>Ordered Items:</h4>
+        {% for order_item in order.items %}
+                    <li>{{ order_item.item_name }} - Quantity: {{ order_item.quantity }} - Total Price: {{ order_item.total_price }}</li>
+        {% endfor %}
+
+        </div>
+        </div>
+    {% endfor %}
+
+    <br/>
+</div>
+<style>
+    .color{
+        background-color: rgb(147, 179, 147);
+    }
+</style>
+{% endblock %}

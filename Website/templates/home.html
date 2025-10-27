@@ -1,0 +1,113 @@
+{% extends 'main.html' %}{% block title %}La Saporita Home{% endblock %}
+{%block content%}
+<div class="slideshow">
+    <div class="slide">
+        <img src="{{url_for('static', filename='download-3.jpg')}}">
+    </div>
+    <div class="slide">
+        <img src="{{url_for('static', filename='download-4.jpg')}}">
+    </div>
+    <div class="slide">
+        <img src="{{url_for('static', filename='Pizza image.jpg')}}">
+    </div>
+    <div class="slide">
+        <img src="{{url_for('static', filename='Tricolore.jpg')}}">
+    </div>
+    <div class="slide">
+        <img src="{{url_for('static', filename='mmmm.jpg')}}">
+    </div>
+    <div class="slide">
+        <img src="{{url_for('static', filename='111.jpg')}}">
+    </div>
+    <div class="slide">
+        <img src="{{url_for('static', filename='Risotto.jpg')}}">
+    </div>
+</div>
+<style>
+    img {
+        width:100%;
+        height:60%;
+        position: fixed;
+    }
+    .slideshow{
+        padding-left: 0%
+    }
+    .map{
+        position: fixed;
+        height: 30%;
+        width: 75%;
+        padding-left: 30%;
+        bottom: 3%;
+    }
+</style>
+<script>
+    let slideIndex = 0;
+    showSlides();
+
+    function showSlides() {
+        let slides = document.getElementsByClassName("slide");
+        for (let i=0; i < slides.length;i++) {
+            slides[i].style.display = "none";
+        }
+        slideIndex++;
+        if (slideIndex > slides.length) {
+            slideIndex = 1;
+        }
+        slides[slideIndex - 1].style.display = "block";
+        setTimeout(showSlides, 3000); 
+    }
+</script>
+<div class="background">
+    <div class="PhoneNumber">
+        <p> Address: 174 Tollington Park London, N4 3AJ</p>
+        <p>Phone Number: 0207 272 5040</p>
+    </div>
+    <div class="Openingtimes">
+    <h6>Opening Times:</h6>
+    <ul>
+        <li>Monday: Closed</li>
+        <li>Tuesday: 4-11pm</li>
+        <li>Wednesday: 4-11pm</li>
+        <li>Thursday: 4-11pm</li>
+        <li>Friday: 4-11pm</li>
+        <li>Saturday: 4-11pm</li>
+        <li>Sunday: 1-10pm</li>
+    </ul>
+</div>
+</div>
+<div class="PhoneNumber">
+    <p> Address: 174 Tollington Park London, N4 3AJ</p>
+    <p>Phone Number: 0207 272 5040</p>
+</div>
+<div class="Address">
+    <p> Address: 174 Tollington Park London, N4 3AJ</p>
+</div>
+<style>
+    .PhoneNumber{
+        position:fixed;
+        padding-left: 80%;
+        color: white;
+        padding-top: 31%;
+    }
+
+    .Openingtimes{
+        position: fixed;
+        padding-top: 31%;
+        padding-left: 10%;
+        color: white;
+    }
+
+    .background{
+        background-color: rgb(38, 200, 38);
+        padding-bottom: 50%;
+        display: flex;
+    }
+</style>
+<iframe class="map" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2479.993265886019!2d-
+0.11346792337627357!3d51.56835697182725!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2
+!1s0x48761b90baf85f3d%3A0x1c9eb777fe9132e3!2sLa%20Saporita%20London!5e0!3m2!1sen!2suk!4v
+1696877366869!5m2!1sen!2suk"
+width="600" height="450" style="border:0;" allowfullscreen="" 
+loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+</iframe>
+{% endblock %}

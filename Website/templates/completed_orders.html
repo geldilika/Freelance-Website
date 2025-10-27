@@ -1,0 +1,29 @@
+{% extends 'customerMain.html' %}{% block title %}La Saporita Menu{% endblock %}
+{%block content%}
+<div class="container">
+    {% for message in get_flashed_messages() %}
+        <div class="alert alert-secondary" role="alert">
+            {{ message }}
+            <button type="button" class="btn-close btn-close-white" aria-label="Close"></button>
+        </div>
+    {% endfor %}
+    <h1>Your order</h1>
+    <h1>Order Details</h1>
+    {% for order in completed_orders %}
+        <h2>Order ID: {{ order.id }}</h2>
+        <p>User ID: {{ order.user_id }}</p>
+        <p>Date Created: {{ order.date_added }}</p>
+        <p>Address: {{ order.Address }}</p>
+        <p>PhoneNumber: {{ order.PhoneNumber }}</p>
+        <p>status: {{ order.status }}</p>
+        {% if order.min_delivery_time and order.max_delivery_time %}
+            <h2>Estimated Delivery Time</h2>
+            <p>Estimated delivery time range: {{ order.min_delivery_time.strftime('%Y-%m-%d %H:%M:%S') }} - {{ order.max_delivery_time.strftime('%Y-%m-%d %H:%M:%S') }}</p>
+        {% else %}
+            <p>Delivery time not available</p>
+        {% endif %}
+    {% endfor %}
+
+
+</div>
+{% endblock %}

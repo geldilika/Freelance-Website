@@ -1,0 +1,20 @@
+{% extends 'ownerMain.html' %}{% block title %}La Saporita Chat{% endblock %}
+{%block content%}
+<div class="container">
+    {% for message in get_flashed_messages() %}
+        <div class="alert alert-secondary" role="alert">
+            {{ message }}
+            <button type="button" class="btn-close btn-close-white" aria-label="Close"></button>
+        </div>
+    {% endfor %}
+    <h1> Reviews</h1>
+   
+    {{ chats.Title }}<br/>
+    {{ chats.author.username }}</br>
+    {{ chats.Content }}<br/>
+    {{ chats.date_added }}<br/>
+    
+</div>
+
+<a href="{{ url_for('ownerChat')}}">Back to Reviews</a>
+{% endblock %}

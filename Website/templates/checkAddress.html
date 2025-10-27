@@ -1,0 +1,103 @@
+{% extends 'customerMain.html' %}{% block title %}La Saporita Chat{% endblock %}
+{%block content%}
+<head>
+    <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyBFLwwbcTfFg89tVC-rnyq3o4N8CI_5x_0&libraries=places"></script>
+    <script>
+        function autoComplete() {
+            var input = document.getElementById('postcode');
+            var autoComplete = new google.maps.places.Autocomplete(input);
+        }
+        google.maps.event.addDomListener(window,'load',autoComplete);
+</script>
+</head>
+<div class="container">
+    {% for message in get_flashed_messages() %}
+        <div class="alert alert-secondary" role="alert">
+            {{ message }}
+            <button type="button" class="btn-close btn-close-white" aria-label="Close"></button>
+        </div>
+    {% endfor %}
+    <form method='POST' class="address" action="/checkAddress">
+        {{ form.hidden_tag() }}
+        <div class="postcode">
+            <label><b>
+                Postcode:
+            </label></b>
+            {{form.postcode() }}
+        </div>
+        <div class="emptySpace"></div>
+        <div id="doorNumber">
+            <label><b>
+                Door Number:
+            </label></b>
+             {{form.doorNumber() }}
+        </div>
+        <div class="emptySpace2"></div>
+        <div id="PhoneNumber">
+            <label><b>
+                Phone Number:
+            </label></b>
+             {{form.PhoneNumber() }}
+        </div>
+        <div class="emptySpace3"></div>
+        <div id="Message">
+            <label><b>
+                Message:
+            </label></b>
+             {{form.Message() }}
+        </div>
+        
+        {{ form.submit }}
+        
+    </form>
+</div>
+<style>
+    .container{
+        position: fixed;
+        top: 25%;
+        left: 10%;
+        width: 100%;
+        height: 100%;
+    }
+    .address{
+        padding-top: 5%;
+        padding-bottom: 5%;
+        border-radius: 15px;
+        border-style: double;
+        margin-left: 10%;
+        margin-right: 15%;
+        background-color: rgb(147, 179, 147);
+    }
+    .postcode{
+        padding-left: 25%;
+    }
+    #doorNumber{
+        padding-left: 22%;
+    }
+    #PhoneNumber{
+        padding-left: 21%;
+    }
+    #Message{
+        padding-left: 21%;
+    }
+    #submit{
+        margin-left: 35%;
+    }
+    .emptySpace{
+        padding-top: 2%;
+        padding-bottom: 2%;
+    }
+    .emptySpace1{
+        padding-top: 2%;
+        padding-bottom: 2%;
+    }
+    .emptySpace2{
+        padding-top: 2%;
+        padding-bottom: 2%;
+    }
+    .emptySpace3{
+        padding-top: 2%;
+        padding-bottom: 2%;
+    }
+</style>
+{% endblock %}

@@ -1,0 +1,32 @@
+{% extends 'ownerMain.html' %}{% block title %}La Saporita Chat{% endblock %}
+{%block content%}
+<div class="container">
+    {% for message in get_flashed_messages() %}
+        <div class="alert alert-secondary" role="alert">
+            {{ message }}
+            <button type="button" class="btn-close btn-close-white" aria-label="Close"></button>
+        </div>
+    {% endfor %}
+    <h1 class="heading"> Reviews</h1>
+{% for Chats in Chat %}
+<div class="color">
+<div class="shadow p-3 mb-5 bg-body-tertiary rounded" >
+    {{ Chats.Title }}<br/>
+    {{ Chats.Content }}<br/>
+    {{ Chats.date_added }}<br/>
+    
+    <a href = "{{ url_for('ownerChats', id=Chats.id)}}" class="btn btn-outline-secondary btn-sm"> View Review </a>
+    </div>
+    </div>
+{% endfor %}
+    
+</div>
+<style>
+    .color{
+        background-color: rgb(147, 179, 147);
+    }
+    .heading{
+        padding-left:40%;
+    }
+</style>
+{% endblock %}

@@ -1,0 +1,44 @@
+{% extends 'customermain.html' %}{% block title %}La Saporita Reviews{% endblock %}
+{%block content%}
+<div class="container">
+    {% for message in get_flashed_messages() %}
+        <div class="alert alert-secondary" role="alert">
+            {{ message }}
+            <button type="button" class="btn-close btn-close-white" aria-label="Close"></button>
+        </div>
+    {% endfor %}
+<div class="gap">
+{% for Chats, like_count in Chat %}
+<div class="color">
+<div class="shadow p-3 mb-5 bg-body-tertiary rounded">
+    {{ Chats.Title }}<br/>
+    {{ Chats.Content[:100] }}<br/>
+    {{ Chats.date_added }}<br/>
+    Likes: {{ like_count }}
+    <div class="links">
+    <a href = "{{ url_for('like_review', id=Chats.id)}}" id="{% if Chats.id in liked %}liked{% endif %}" > Like</a> 
+    <a id="delete" href = "{{ url_for('delete_chat', id=Chats.id)}}" class="btn btn-outline-secondary btn-sm"> Delete </a>
+    <a id="reviews" href = "{{ url_for('chats', id=Chats.id)}}" class="btn btn-outline-secondary btn-sm" > View Review </a>
+</div>
+</div>
+</div>
+</div>
+<br/>
+{% endfor %}
+</div>
+<style>
+    .color{
+        background-color: rgb(147, 179, 147);
+    }
+    #liked{
+        background-color: green;
+        color: white;
+    }
+    .heading{
+        padding-left: 40%;
+    }
+    .gap{
+        padding-top: 1%;
+    }
+</style>
+{% endblock %}

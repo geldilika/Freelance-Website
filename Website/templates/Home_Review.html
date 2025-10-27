@@ -1,0 +1,27 @@
+{% extends 'Main.html' %}{% block title %}La Saporita Chat{% endblock %}
+{%block content%}
+<div class="container">
+    {% for message in get_flashed_messages() %}
+        <div class="alert alert-secondary" role="alert">
+            {{ message }}
+            <button type="button" class="btn-close btn-close-white" aria-label="Close"></button>
+        </div>
+    {% endfor %}
+    <div class="color">
+    <div class="shadow p-3 mb-5 bg-body-tertiary rounded">
+    <h1> {{ chats.Title }}</h1>
+   
+    {{ chats.user.username }}</br>
+    {{ chats.Content }}<br/>
+    {{ chats.date_added }}<br/>
+<a href="{{ url_for('Home_Reviews')}}" class="btn btn-outline-secondary btn-sm">Back to Reviews</a>
+</div>
+</div>
+</div>
+<style>
+    .color{
+        background-color: rgb(42, 223, 42);
+        margin: 2%;
+    }
+</style>
+{% endblock %}

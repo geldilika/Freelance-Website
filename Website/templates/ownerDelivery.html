@@ -1,0 +1,76 @@
+{% extends 'ownerMain.html' %}{% block title %}La Saporita Delivery{% endblock %}
+{%block content%}
+<div class="container">
+    {% for message in get_flashed_messages() %}
+        <div class="alert alert-secondary" role="alert">
+            {{ message }}
+            <button type="button" class="btn-close btn-close-white" aria-label="Close"></button>
+        </div>
+    {% endfor %}
+    <h1 class="heading"> Orders </h1>
+    <ul>
+        {% for order in orders %}
+        <div class="color">
+            <div class="shadow p-3 mb-5 bg-body-tertiary rounded">
+            <li>
+                <h3>Order ID: {{ order.id }}</h3>
+                <p>User ID: {{ order.user_id }}</p>
+                <p>status: {{ order.status }}</p>
+                <p>Phone Number: {{ order.PhoneNumber }}</p>
+                <p>Door Number: {{ order.Address }}</p>
+                <p>Postcode: {{ order.Postcode }}</p>
+                <p>Estimated delivery time range: {{ order.min_delivery_time.strftime('%Y-%m-%d %H:%M:%S') }} - {{ order.max_delivery_time.strftime('%Y-%m-%d %H:%M:%S') }}</p>
+                <h6>Order:</h6>
+                {% for order_item in order.items %}
+                    <li>{{ order_item.item_name }} - Quantity: {{ order_item.quantity }} - Total Price: {{ order_item.total_price }}</li>
+                {% endfor %}
+                <a href = "{{ url_for('complete_order', id=order.id)}}" class="btn btn-outline-secondary btn-sm"> Complete Order </a>
+            </div>
+            </li>
+        </div>
+        {% endfor %}
+    </ul>
+    <div class="Preparation">
+    <h4>Set Preparation Time:</h4>
+    <form method="post" class="preparation_time" action="/ownerDelivery">
+        {{ pform.hidden_tag() }}
+        {{ pform.preparation_time() }}
+        {{ pform.submit() }}
+    </form>
+    </div>
+    <div class="status">
+    <h4> Set Status:</h4>
+    <form method="post" class="status" action="/ownerDelivery">
+        {{ sforms.hidden_tag() }}
+        {{ sforms.status() }}
+        <label><b>Order ID:</b></label>{{ sforms.orderid() }}
+        {{ sforms.submit() }}
+    </form>
+    </div>
+    <div class="delivery">
+    <h4> Set Delivery: </h4>
+    <form method="post" class="delivery_status" action="/ownerDelivery">
+        {{ form.hidden_tag() }}
+        {{ form.open() }}
+        {{ form.closed() }}
+    </form>
+    </div>
+</div>
+<style>
+    .heading{
+        padding-left: 40%;
+    }
+    .delivery{
+        padding-left: 1px;
+    }
+    .Preperation{
+        padding-left: 1px;
+    }
+    .status{
+        padding-left: 1px;
+    }
+    .color{
+        background-color: rgb(147, 179, 147);
+    }
+</style>
+{% endblock %} 

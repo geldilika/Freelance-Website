@@ -1,0 +1,114 @@
+{% extends 'ownerMain.html' %}{% block title %}La Saporita Menu{% endblock %}
+{%block content%}
+
+<div class="container">
+    {% for message in get_flashed_messages() %}
+        <div class="alert alert-secondary" role="alert">
+            {{ message }}
+            <button type="button" class="close" data-dismiss="alert" aria-label="Close" onclick="deleteFlashMessage()">
+                <span aria-hidden="true">&times;</span>
+            </button>
+        </div>
+    {% endfor %}
+        <h1 class="heading"> Add To Menu</h1>
+    <form class="menu" method="post">
+        <div class="shadow p-3 mb-5 bg-body-tertiary rounded">
+        {{ form.hidden_tag() }}
+        <div id="item">
+            <label><b>
+                Title:
+            </label></b>
+            {{form.item() }}
+        </div>
+        <div class="price"></div>
+        <div class="emptySpace"></div>
+        <div id="price">
+            <label><b>
+                Price:
+            </label></b>
+             {{form.price() }}
+        </div>
+        <div class="description"></div>
+        <div class="emptySpace2"></div>
+        <div id="description">
+            <label><b>
+                description:
+            </label></b>
+             {{form.description() }}
+        </div>
+        <div class="emptySpace3"></div>
+        <div id="category">
+            <label><b>
+                Category:
+            </label></b>
+             {{form.category() }}
+        </div>
+        <div class="emptySpace3"></div>
+        <div class="sumbit"></div>
+        <div id="sumbit"> <b>
+            {{form.sumbit()}}
+            </b>
+        </div>
+    </form>
+    </div>
+<h3>Starter</h3>
+<table class="table table-success table-striped">
+{% for starter in Starters %}
+<tr>
+    <td>{{ starter.id }}. {{ starter.item }} - {{ starter.price }} - {{ starter.description }}
+    <a href="{{url_for('update_starter', id=starter.id)}}" class="btn btn-outline-secondary btn-sm"> Update </a> 
+    <a href="{{url_for('delete_starter', id=starter.id)}}" class="btn btn-outline-secondary btn-sm"> Delete </a> </td>
+</tr>
+{% endfor %}
+</table>
+<h3>Mains</h3>
+<table class="table table-success table-striped">
+{% for main in Main %}
+<tr>
+    <td>{{ main.id }}. {{ main.item }} - {{ main.price }} - {{ main.description }}
+    <a href="{{url_for('update_main', id=main.id)}}" class="btn btn-outline-secondary btn-sm"> Update </a> 
+    <a href="{{url_for('delete_main', id=main.id)}}" class="btn btn-outline-secondary btn-sm"> Delete </a> </td>
+</tr>
+{% endfor %}
+</table>
+<h3> Sides </h3>
+<table class="table table-success table-striped">
+{% for side in Side %}
+<tr>
+    <td>{{ side.id }}. {{ side.item }} - {{ side.price }} - {{ side.description }}
+    <a href="{{url_for('update_side', id=side.id)}}" class="btn btn-outline-secondary btn-sm"> Update </a> 
+    <a href="{{url_for('delete_side', id=side.id)}}" class="btn btn-outline-secondary btn-sm"> Delete </a> </td>
+</tr>
+{% endfor %}
+</table>
+<h3> Dessert </h3>
+<table class="table table-success table-striped">
+{% for dessert in Dessert %}
+<tr>
+    <td>{{ dessert.id }}. {{ dessert.item }} - {{ dessert.price }} - {{ dessert.description }}
+    <a href="{{url_for('update_dessert', id=dessert.id)}}" class="btn btn-outline-secondary btn-sm"> Update </a> 
+    <a href="{{url_for('delete_dessert', id=dessert.id)}}" class="btn btn-outline-secondary btn-sm"> Delete </a></td> 
+</tr>
+{% endfor %}
+</table>
+<h3> Drinks</h3>
+<table class="table table-success table-striped">
+{% for drink in Drinks %}
+<tr>
+    <td>{{ drink.id }}. {{ drink.item }} - {{ drink.price }} - {{ drink.description }}
+    <a href="{{url_for('update_drinks', id=drink.id)}}" class="btn btn-outline-secondary btn-sm"> Update </a> 
+    <a href="{{url_for('delete_drink', id=drink.id)}}" class="btn btn-outline-secondary btn-sm"> Delete </a> </td>
+</tr>
+{% endfor %}
+</table>
+</div>
+<style>
+    .menu{
+        background-color: rgb(147, 179, 147);
+        margin-top: 2%;
+    }
+    .heading{
+        padding-left: 40%;
+    }
+</style>
+{% endblock %}

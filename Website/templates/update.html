@@ -1,0 +1,55 @@
+{% extends 'ownerMain.html' %}{% block title %}La Saporita Menu{% endblock %}
+{%block content%}
+<div class="container">
+    {% for message in get_flashed_messages() %}
+        <div class="alert alert-secondary" role="alert">
+            {{ message }}
+            <button type="button" class="btn-close btn-close-white" aria-label="Close"></button>
+        </div>
+    {% endfor %}
+    <h1 class="heading"> Update item </h1>
+    <form class="menu" method="post">
+        <div class="color">
+        <div class="shadow p-3 mb-5 bg-body-tertiary rounded">
+        {{ form.hidden_tag() }}
+        <div id="item">
+            <label><b>
+                Title:
+            </label></b>
+            {{form.item(value=starter_update.item) }}
+        </div>
+        <div class="price"></div>
+        <div class="emptySpace"></div>
+        <div id="price">
+            <label><b>
+                Price:
+            </label></b>
+             {{form.price(value=starter_update.price) }}
+        </div>
+        <div class="description"></div>
+        <div class="emptySpace2"></div>
+        <div id="description">
+            <label><b>
+                Description:
+            </label></b>
+             {{form.description(value=starter_update.description) }}
+        </div>
+        <div class="emptySpace3"></div>
+        <div class="sumbit"></div>
+        <div id="sumbit"> <b>
+            {{form.sumbit()}}
+            </b>
+        </div>
+        </div>
+        </div>
+    </form>
+    <a href="{{ url_for('ownerMenu')}}" class="btn btn-outline-secondary btn-sm"> Return to menu </a>
+    
+<br/>
+</div>
+<style>
+    .color{
+        background-color: rgb(147, 179, 147);
+    }
+</style>
+{% endblock %}

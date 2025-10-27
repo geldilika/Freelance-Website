@@ -1,0 +1,61 @@
+{% extends 'customerMain.html' %}{% block title %}La Saporita Menu{% endblock %}
+{%block content%}
+<div class="container">
+    {% for message in get_flashed_messages() %}
+        <div class="alert alert-secondary" role="alert">
+            {{ message }}
+            <button type="button" class="btn-close btn-close-white" aria-label="Close"></button>
+        </div>
+    {% endfor %}
+    <h4 class="title"> Starter</h4>
+<table class="table table-success table-striped">
+{% for starter in Starters %}
+<tr>
+    <td>{{ starter.id }}. {{ starter.item }} - {{ starter.price }} - {{ starter.description }}
+</td>
+</tr>
+{% endfor %}
+</table>
+<h4 class="title"> Mains</h4>
+<table class="table table-success table-striped">
+{% for main in Main %}
+<tr>
+    <td>{{ main.id }}. {{ main.item }} - {{ main.price }} - {{ main.description }}
+ </td>
+</tr>
+{% endfor %}
+</table>
+<h4 class="title"> Side</h4>
+<table class="table table-success table-striped">
+{% for side in Side %}
+<tr>
+    <td>{{ side.id }}. {{ side.item }} - {{ side.price }} - {{ side.description }}
+</td>
+</tr>
+{% endfor %}
+</table>
+<h4 class="title"> Drinks</h4>
+<table class="table table-success table-striped">
+{% for drink in Drinks %}
+<tr>
+    <td>{{ drink.id }}. {{ drink.item }} - {{ drink.price }} - {{ drink.description }}
+ </td>
+</tr>
+{% endfor %}
+</table>
+<h4 class="title"> Dessert</h4>
+<table class="table table-success table-striped">
+{% for dessert in Dessert %}
+<tr>
+    <td>{{ dessert.id }}. {{ dessert.item }} - {{ dessert.price }} - {{ dessert.description }}
+</td>
+</tr>
+{% endfor %}
+</table>
+</div>
+<style>
+    .title{
+        padding-left: 40%;
+    }
+</style>
+{% endblock %}
